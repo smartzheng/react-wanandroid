@@ -137,10 +137,12 @@ module.exports = {
           },
         },
         parallel: !isWsl,
-        cache: true,
+        // This Terser plugin uses MD4 for its cache keys.
+        cache: false,
         sourceMap: shouldUseSourceMap,
       }),
       new OptimizeCSSAssetsPlugin({
+        cssProcessor: require('postcss')([require('cssnano')()]),
         cssProcessorOptions: {
           parser: safePostCssParser,
           map: shouldUseSourceMap

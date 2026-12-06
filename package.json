@@ -8,7 +8,7 @@
     "axios": "^0.19.0",
     "dotenv": "8.1.0",
     "dotenv-expand": "5.1.0",
-    "immutable": "^4.0.0-rc.12",
+    "immutable": "^4.3.9",
     "react": "^16.10.1",
     "react-app-polyfill": "^1.0.3",
     "react-dev-utils": "^9.0.4",
@@ -28,19 +28,20 @@
     "@babel/core": "^7.6.2",
     "@babel/preset-env": "^7.6.2",
     "@hot-loader/react-dom": "^16.9.0",
-    "@svgr/webpack": "4.3.3",
+    "@svgr/webpack": "6.5.1",
     "@typescript-eslint/eslint-plugin": "^2.3.1",
     "@typescript-eslint/parser": "^2.3.1",
     "acorn": "^7.1.0",
     "babel-eslint": "10.0.3",
     "babel-jest": "^24.9.0",
-    "babel-loader": "8.0.6",
+    "babel-loader": "8.4.1",
     "babel-plugin-import": "^1.13.0",
     "babel-plugin-named-asset-import": "^0.3.4",
     "babel-preset-react-app": "^9.0.2",
     "camelcase": "^5.3.1",
     "case-sensitive-paths-webpack-plugin": "2.2.0",
     "css-loader": "3.2.0",
+    "cssnano": "5.1.15",
     "eslint": "^6.5.0",
     "eslint-config-react-app": "^5.0.2",
     "eslint-loader": "3.0.2",
@@ -51,8 +52,8 @@
     "eslint-plugin-react-hooks": "^1.7.0",
     "file-loader": "4.2.0",
     "fs-extra": "8.1.0",
-    "html-webpack-plugin": "4.0.0-beta.8",
-    "http-proxy-middleware": "^0.20.0",
+    "html-webpack-plugin": "4.5.2",
+    "http-proxy-middleware": "^2.0.12",
     "identity-obj-proxy": "3.0.0",
     "is-wsl": "^2.1.1",
     "jest": "24.9.0",
@@ -66,7 +67,7 @@
     "postcss-loader": "3.0.0",
     "postcss-normalize": "8.0.1",
     "postcss-preset-env": "6.7.0",
-    "postcss-safe-parser": "4.0.1",
+    "postcss-safe-parser": "5.0.2",
     "react-hot-loader": "^4.12.14",
     "resolve": "1.12.0",
     "resolve-url-loader": "3.1.0",
@@ -76,11 +77,12 @@
     "ts-pnp": "1.1.4",
     "typescript": "^3.6.3",
     "url-loader": "2.1.0",
-    "webpack": "4.41.0",
-    "webpack-dev-server": "3.8.1",
+    "webpack": "4.47.0",
+    "webpack-dev-server": "4.15.2",
     "webpack-manifest-plugin": "2.1.2",
     "webpack-merge": "^4.2.2",
-    "workbox-webpack-plugin": "4.3.1"
+    "workbox-webpack-plugin": "4.3.1",
+    "postcss": "^8.5.0"
   },
   "scripts": {
     "start": "node scripts/start.js",
@@ -179,5 +181,19 @@
   "bugs": {
     "url": "https://github.com/smartzheng/react-wanandroid/issues"
   },
-  "homepage": "https://github.com/smartzheng/react-wanandroid#readme"
+  "homepage": "https://github.com/smartzheng/react-wanandroid#readme",
+  "overrides": {
+    "optimize-css-assets-webpack-plugin": {
+      "cssnano": "5.1.15"
+    },
+    "webpack-dev-server": {
+      "http-proxy-middleware": "^2.0.12"
+    },
+    "selfsigned": {
+      "node-forge": "^1.4.1"
+    },
+    "browserslist": "^4.28.7",
+    "js-yaml@<4": "^3.15.2",
+    "js-yaml@>=4 <5": "^4.3.2"
+  }
 }
