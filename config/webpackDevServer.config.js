@@ -1,45 +1,31 @@
 // eslint-disable-next-line strict
 'use strict';
 
-const errorOverlayMiddleware = require('react-dev-utils/errorOverlayMiddleware');
-const evalSourceMapMiddleware = require('react-dev-utils/evalSourceMapMiddleware');
 const noopServiceWorkerMiddleware = require('react-dev-utils/noopServiceWorkerMiddleware');
-const ignoredFiles = require('react-dev-utils/ignoredFiles');
 const paths = require('./paths');
 const fs = require('fs');
 
 const protocol = process.env.HTTPS === 'true' ? 'https' : 'http';
-const host = process.env.HOST || '0.0.0.0';
 
-module.exports = function (proxy, allowedHost) {
+module.exports = function(proxy, allowedHost) {
   return {
-    disableHostCheck:
-      !proxy || process.env.DANGEROUSLY_DISABLE_HOST_CHECK === 'true',
+    allowedHosts: process.env.DANGEROUSLY_DISABLE_HOST_CHECK === 'true'
+      ? 'all'
+      : allowedHost ? [allowedHost] : 'auto',
     compress: true,
-    clientLogLevel: 'none',
-    contentBase: paths.appPublic,
-    watchContentBase: true,
+    client: { logging: 'none', overlay: { errors: true, warnings: false } },
+    static: { directory: paths.appPublic, watch: true },
+    devMiddleware: { publicPath: '/', stats: 'none' },
     hot: true,
-    publicPath: '/',
-    quiet: true,
-    watchOptions: {
-      ignored: ignoredFiles(paths.appSrc),
-    },
-    https: protocol === 'https',
-    host,
-    overlay: false,
-    historyApiFallback: {
-      disableDotRule: true,
-    },
-    public: allowedHost,
+    server: protocol,
+    historyApiFallback: { disableDotRule: true },
     proxy,
-    before(app, server) {
+    setupMiddlewares(middlewares, devServer) {
       if (fs.existsSync(paths.proxySetup)) {
-        require(paths.proxySetup)(app);
+        require(paths.proxySetup)(devServer.app);
       }
-      app.use(evalSourceMapMiddleware(server));
-      app.use(errorOverlayMiddleware());
-      app.use(noopServiceWorkerMiddleware());
+      middlewares.unshift(noopServiceWorkerMiddleware());
+      return middlewares;
     },
   };
 };

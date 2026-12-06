@@ -82,7 +82,6 @@ module.exports = {
   entry: [
     '@babel/polyfill',
     require.resolve('./polyfills'),
-    require.resolve('react-dev-utils/webpackHotDevClient'),
     paths.appIndexJs,
   ].filter(Boolean),
   output: {
@@ -239,7 +238,6 @@ module.exports = {
     new InterpolateHtmlPlugin(HtmlWebpackPlugin, env.raw),
     new ModuleNotFoundPlugin(paths.appPath),
     new webpack.DefinePlugin(env.stringified),
-    new webpack.HotModuleReplacementPlugin(),
     new CaseSensitivePathsPlugin(),
     new WatchMissingNodeModulesPlugin(paths.appNodeModules),
     new ManifestPlugin({
